@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>Artisans Gabon — Plateforme Sécurisée</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --secondary: #059669;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 900px; margin: 0 auto; padding: 16px; }
+
+    /* Barre Créateur */
+    .creator-bar {
+      background: #0f172a; color: #f8fafc; padding: 10px 16px; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+
+    /* Header & Sécurité */
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 0; }
+    .header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    h1 { margin: 0; font-size: 22px; color: var(--primary-dark); }
+    .badge-secu { background: #dcfce7; color: #166534; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .badge-demo { background: #e0e7ff; color: #1e40af; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+
+    /* Cartes & Sections */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    h2 { margin-top: 0; font-size: 19px; color: var(--text); border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    h3 { margin-top: 0; font-size: 16px; }
+    .step-tag { display: inline-block; background: #e0e7ff; color: var(--primary-dark); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+
+    /* Formulaires */
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 220px; }
+
+    /* Boutons */
+    .btn { padding: 10px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s; text-decoration: none; }
+    .btn:hover { opacity: 0.9; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--secondary); color: white; }
+    .btn-dark { background: var(--text); color: white; }
+    .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger); color: white; }
+
+    /* Grilles Spécialités */
+    .grid-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 15px; }
+    .spec-card { border: 2px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer; background: #f8fafc; transition: all 0.2s; }
+    .spec-card.active { border-color: var(--primary); background: #eff6ff; }
+    .spec-title { font-weight: 700; font-size: 15px; }
+    .spec-sub { font-size: 12px; color: var(--muted); }
+
+    /* Alertes */
+    .alert-warning { background: var(--warning-bg); color: var(--warning-text); padding: 12px; border-radius: 8px; font-size: 13px; margin: 12px 0; border-left: 4px solid #f59e0b; }
+
+    /* Tableaux */
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { background: #f8fafc; }
+
+    .hidden { display: none !important; }
+    footer { text-align: center; padding: 24px 16px; font-size: 13px; color: var(--muted); }
+header {
+  text-align: center !important;
+  padding: 40px 20px 20px 20px !important;
+  background: transparent !important;
+  border-bottom: none !important;
+}
+header h1 {
+  font-size: 36px !important;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px !important;
+}
+main, .container {
+  max-width: 680px !important;
+  margin: 0 auto !important;
+}
+input, select, textarea {
+  border-radius: 24px !important;
+  padding: 12px 20px !important;
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.18) !important;
+  border: 1px solid #dfe1e5 !important;
+}
+button {
+  border-radius: 20px !important;
+}
+  </style>
+</head>
+<body>
+
+<!-- PANNEAU DE CONTRÔLE PRIVÉ CRÉATEUR -->
+<div id="creator-panel" class="creator-bar hidden">
+  <div>👑 <strong>Mode Créateur Actif</strong> — Accès complet réservé au propriétaire du site</div>
+  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+    <button class="btn btn-sm btn-primary" onclick="ouvrirAdminDirect()">📊 Base & Exports CSV</button>
+    <button class="btn btn-sm btn-success" onclick="ouvrirEspaceArtisan()">➕ Ajouter un Artisan</button>
+    <button class="btn btn-sm btn-outline" onclick="ouvrirEspaceClient()">🛠 Tester Services</button>
+    <button class="btn btn-sm btn-danger" onclick="verrouillerCreateur()">🔒 Verrouiller</button>
+  </div>
+</div>
+
+<header>
+  <div class="container header-flex">
+    <h1><span style="font-size: 16px; margin-right: 6px;">GA</span>Artisans Gabon</h1>
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <span class="badge-secu">🛡 Connexion sécurisée</span>
+      <button id="btn-logout" class="btn btn-outline hidden" onclick="seDeconnecter()">Quitter</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SECTION ASSISTANT IA INTÉGRÉ -->
+  <section class="card" style="background: #f8fafc; border-color: #93c5fd;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+      <span style="font-size: 26px;">🤖</span>
+      <div>
+        <h3 style="margin: 0; color: var(--primary-dark);">Assistant IA — Guide & Avantages Artisans Gabon</h3>
+        <p style="margin: 2px 0 0; font-size: 13px; color: var(--muted);">Cliquez sur un thème ou posez votre question sur les services disponibles.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+      <button type="button" class="btn btn-primary" onclick="repondreIA('client')">👤 Avantages Clients</button>
+      <button type="button" class="btn btn-success" onclick="repondreIA('artisan')">🛠 Avantages Artisans</button>
+      <button type="button" class="btn btn-outline" onclick="repondreIA('zones')">📍 Secteurs desservis</button>
+      <button type="button" class="btn btn-outline" onclick="repondreIA('securite')">🛡 Sécurité & Paiement</button>
+    </div>
+
+    <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+      <input type="text" id="ia-question-input" placeholder="Posez une question (ex: tarifs FCFA, Bellevue, Kango, acompte...)" onkeypress="if(event.key === 'Enter') traiterQuestionLibre()">
+      <button type="button" class="btn btn-dark" onclick="traiterQuestionLibre()">Demander</button>
+    </div>
+
+    <div id="ia-reponse-zone" style="padding: 14px; background: white; border-left: 4px solid var(--primary); border-radius: 6px; font-size: 14px;">
+      Bienvenue sur Artisans Gabon ! Je vous accompagne pour trouver un professionnel validé par notre équipe (Mécanique, Plomberie, Électricité, Frigoriste) de Libreville Centre jusqu'à Kango, Owendo et Akanda.
+    </div>
+  </section>
+
+  <!-- ÉTAPE 1 : INSCRIPTION / CONNEXION CLIENT -->
+  <section id="sec-auth" class="card">
+    <div id="bloc-inscription">
+      <span class="step-tag">Étape 1 · Espace Client Obligatoire</span>
+      <h2>Créer votre compte client</h2>
+      <p style="font-size: 14px; color: var(--muted);">Inscrivez-vous d'abord en tant que client au Gabon (+241) en sélectionnant votre secteur de disponibilité pour accéder aux contacts WhatsApp des artisans.</p>
+
+      <div class="form-group">
+        <label>Nom et Prénom *</label>
+        <input type="text" id="reg-nom" placeholder="Ex: Jean-Marc Ondo">
+      </div>
+      <div class="form-group">
+        <label>Adresse E-mail (optionnel)</label>
+        <input type="email" id="reg-email" placeholder="exemple@domaine.ga">
+      </div>
+      <div class="row">
+        <div class="col form-group">
+          <label>Numéro WhatsApp Gabon (+241) *</label>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" value="🇬🇦 +241" readonly style="width: 95px; background: #f1f5f9; font-weight: 600; text-align: center;">
+            <input type="tel" id="reg-tel" placeholder="Ex: 077 00 00 00">
+          </div>
+        </div>
+        <div class="col form-group">
+          <label>Zone de disponibilité *</label>
+          <select id="reg-ville">
+            <option value="">-- Sélectionnez votre secteur --</option>
+            <optgroup label="Libreville Centre & Bord de Mer">
+              <option value="Libreville Centre (Centre-ville, Mont-Bouët, Nombakélé)">Libreville Centre (Centre-ville, Mont-Bouët, Nombakélé)</option>
+              <option value="Louis / Batterie IV / Quartier Glass">Louis / Batterie IV / Quartier Glass</option>
+              <option value="Oloumi / Zone Industrielle / Lalala">Oloumi / Zone Industrielle / Lalala</option>
+              <option value="Plaine Orety / Camp de Gaulle / Haut de Gué-Gué">Plaine Orety / Camp de Gaulle / Haut de Gué-Gué</option>
+              <option value="Bellevue / Awendjé / Sotega / London">Bellevue / Awendjé / Sotega / London</option>
+            </optgroup>
+            <optgroup label="Akanda (Nord)">
+              <option value="Akanda (Angondjé, Sablière, Cap Estérias)">Akanda (Angondjé, Sablière, Cap Estérias)</option>
+              <option value="Okala / Avorbam / Mikolongo">Okala / Avorbam / Mikolongo</option>
+            </optgroup>
+            <optgroup label="Libreville Est & Périphérie">
+              <option value="Charbonnages / Sibang / Dragages">Charbonnages / Sibang / Dragages</option>
+              <option value="Nzeng-Ayong / Ondogo / Mindoubé">Nzeng-Ayong / Ondogo / Mindoubé</option>
+              <option value="PK5 à PK12 (Bessieux, Venez-Voir, Beau-Séjour)">PK5 à PK12 (Bessieux, Venez-Voir, Beau-Séjour)</option>
+              <option value="Bikélé / Essassa / Nkoltang">Bikélé / Essassa / Nkoltang</option>
+            </optgroup>
+            <optgroup label="Owendo (Sud & Port)">
+              <option value="Owendo (Port, Alénakiri, Nomba, SNI)">Owendo (Port, Alénakiri, Nomba, SNI)</option>
+              <option value="Igoumié / Barracuda / Akournam">Igoumié / Barracuda / Akournam</option>
+            </optgroup>
+            <optgroup label="Autres pôles desservis">
+              <option value="Ntoum (Centre, Donguila, Andem)">Ntoum (Centre, Donguila, Andem)</option>
+              <option value="Kango (Centre & axes routiers)">Kango (Centre & axes routiers)</option>
+              <option value="Cocobeach">Cocobeach</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="font-weight: normal; display: flex; align-items: center; gap: 8px;">
+          <input type="checkbox" id="reg-cgu"> J'accepte la Politique de confidentialité et les CGU.
+        </label>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="creerCompteClient()">Créer mon compte</button>
+        <button class="btn btn-outline" onclick="basculerAuth('connexion')">J'ai déjà un compte validé</button>
+      </div>
+    </div>
+
+    <!-- CONNEXION DIRECTE -->
+    <div id="bloc-connexion" class="hidden">
+      <span class="step-tag">Connexion Sécurisée</span>
+      <h2>Accéder à mon compte</h2>
+      <p style="font-size: 14px; color: var(--muted);">Entrez votre numéro WhatsApp (+241...) ou votre adresse e-mail enregistrée.</p>
+      <div class="form-group">
+        <label>Votre numéro WhatsApp ou E-mail *</label>
+        <input type="text" id="login-identifiant" placeholder="Ex: +241077000000 ou email@domaine.ga">
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="connecterCompteExistant()">Ouvrir mes services</button>
+        <button class="btn btn-outline" onclick="basculerAuth('inscription')">Créer un nouveau compte</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3 : COMMANDE DE SERVICE -->
+  <section id="sec-services" class="card hidden">
+    <span class="badge-secu" style="margin-bottom: 10px; display: inline-block;">Client connecté · Gabon (+241)</span>
+    <h2>Commander une intervention</h2>
+    <p style="font-size: 14px; color: var(--muted);">Choisissez la spécialité dont vous avez besoin pour afficher les <strong>contacts WhatsApp des artisans validés</strong> :</p>
+
+    <div class="grid-specs">
+      <div class="spec-card active" onclick="choisirSpecialite(this, 'Mécanique')">
+        <div class="spec-title">🚗 Mécanique</div>
+        <div class="spec-sub">Auto, moto, dépannage</div>
+      </div>
+      <div class="spec-card" onclick="choisirSpecialite(this, 'Plomberie')">
+        <div class="spec-title">🔧 Plomberie</div>
+        <div class="spec-sub">Fuites, sanitaires, pompes</div>
+      </div>
+      <div class="spec-card" onclick="choisirSpecialite(this, 'Électricité')">
+        <div class="spec-title">⚡ Électricité</div>
+        <div class="spec-sub">Pannes, installation, solaire</div>
+      </div>
+      <div class="spec-card" onclick="choisirSpecialite(this, 'Frigoriste')">
+        <div class="spec-title">❄ Frigoriste</div>
+        <div class="spec-sub">Clim, split, frigo, froid</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Service sélectionné : <span id="selected-spec-label" style="color: var(--primary);">Mécanique</span></label>
+    </div>
+
+    <div class="row">
+      <div class="col form-group">
+        <label>Secteur / Adresse précise de l'intervention *</label>
+        <input type="text" id="cmd-adresse" placeholder="Ex: Bellevue, Carrefour...">
+      </div>
+      <div class="col form-group">
+        <label>Urgence *</label>
+        <select id="cmd-urgence">
+          <option value="Dépannage urgent (Aujourd'hui)">Dépannage urgent (Aujourd'hui)</option>
+          <option value="Sous 24h à 48h">Sous 24h à 48h</option>
+          <option value="Demande de devis BTP / Installation">Demande de devis BTP / Installation</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Description du problème ou des travaux *</label>
+      <textarea id="cmd-details" rows="3" placeholder="Décrivez brièvement votre besoin..."></textarea>
+    </div>
+
+    <button class="btn btn-primary" onclick="enregistrerCommande()">Valider la commande & Voir les contacts WhatsApp ➔</button>
+
+    <div style="background: #f8fafc; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-top: 22px;">
+      <h3>🛠 Vous êtes un Artisan professionnel au Gabon ?</h3>
+      <p style="font-size: 14px; margin-bottom: 12px;">Enregistrez votre profil professionnel avec votre numéro WhatsApp (+241) et vos tarifs en <strong>Francs CFA (FCFA)</strong> pour apparaître directement à la fin des commandes clients.</p>
+      <button class="btn btn-success" onclick="ouvrirEspaceArtisan()">➕ S'inscrire comme Artisan & Publier mes tarifs (FCFA)</button>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <h3>Mes commandes en cours</h3>
+      <div id="liste-mes-commandes" style="font-size: 14px; color: var(--muted);">Aucune commande enregistrée pour le moment.</div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button class="btn btn-danger" onclick="supprimerCompte()">🗑 Supprimer définitivement mon compte et mes données</button>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 4 : INSCRIPTION ARTISAN -->
+  <section id="sec-artisan-form" class="card hidden">
+    <span class="step-tag">Espace Partenaire Artisan · Gabon</span>
+    <h2>Inscription Professionnelle Artisan</h2>
+    <p style="font-size: 14px; color: var(--muted);">Renseignez vos coordonnées complètes et votre tarif d'intervention en <strong>Francs CFA (FCFA)</strong>.</p>
+
+    <div class="form-group">
+      <label>Nom complet ou Nom de l'atelier *</label>
+      <input type="text" id="art-nom" placeholder="Ex: Atelier Froid Express Gabon">
+    </div>
+
+    <div class="row">
+      <div class="col form-group">
+        <label>Spécialité proposée *</label>
+        <select id="art-spec">
+          <option value="Mécanique">🚗 Mécanique (Auto, moto, dépannage)</option>
+          <option value="Plomberie">🔧 Plomberie (Fuites, sanitaires, pompes)</option>
+          <option value="Électricité">⚡ Électricité (Pannes, installation, solaire)</option>
+          <option value="Frigoriste">❄ Frigoriste (Clim, split, frigo, froid)</option>
+        </select>
+      </div>
+      <div class="col form-group">
+        <label>Numéro WhatsApp professionnel (+241) *</label>
+        <div style="display: flex; gap: 6px;">
+          <input type="text" value="🇬🇦 +241" readonly style="width: 95px; background: #f1f5f9; font-weight: 600; text-align: center;">
+          <input type="tel" id="art-tel" placeholder="Ex: 066 00 00 00">
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col form-group">
+        <label>Secteur principal d'intervention *</label>
+        <select id="art-ville">
+          <option value="Libreville Centre (Centre-ville, Mont-Bouët, Nombakélé)">Libreville Centre (Centre-ville, Mont-Bouët, Nombakélé)</option>
+          <option value="Louis / Batterie IV / Quartier Glass">Louis / Batterie IV / Quartier Glass</option>
+          <option value="Oloumi / Zone Industrielle / Lalala">Oloumi / Zone Industrielle / Lalala</option>
+          <option value="Plaine Orety / Camp de Gaulle / Haut de Gué-Gué">Plaine Orety / Camp de Gaulle / Haut de Gué-Gué</option>
+          <option value="Bellevue / Awendjé / Sotega / London">Bellevue / Awendjé / Sotega / London</option>
+          <option value="Akanda (Angondjé, Sablière, Cap Estérias)">Akanda (Angondjé, Sablière, Cap Estérias)</option>
+          <option value="Okala / Avorbam / Mikolongo">Okala / Avorbam / Mikolongo</option>
+          <option value="Charbonnages / Sibang / Dragages">Charbonnages / Sibang / Dragages</option>
+          <option value="Nzeng-Ayong / Ondogo / Mindoubé">Nzeng-Ayong / Ondogo / Mindoubé</option>
+          <option value="PK5 à PK12 (Bessieux, Venez-Voir, Beau-Séjour)">PK5 à PK12 (Bessieux, Venez-Voir, Beau-Séjour)</option>
+          <option value="Bikélé / Essassa / Nkoltang">Bikélé / Essassa / Nkoltang</option>
+          <option value="Owendo (Port, Alénakiri, Nomba, SNI)">Owendo (Port, Alénakiri, Nomba, SNI)</option>
+          <option value="Igoumié / Barracuda / Akournam">Igoumié / Barracuda / Akournam</option>
+          <option value="Ntoum (Centre, Donguila, Andem)">Ntoum (Centre, Donguila, Andem)</option>
+          <option value="Kango (Centre & axes routiers)">Kango (Centre & axes routiers)</option>
+          <option value="Cocobeach">Cocobeach</option>
+        </select>
+      </div>
+      <div class="col form-group">
+        <label>Repère / Quartier exact de l'atelier *</label>
+        <input type="text" id="art-quartier" placeholder="Ex: Carrefour Hassan II, Face station...">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col form-group">
+        <label>Années d'expérience *</label>
+        <select id="art-exp">
+          <option value="2 ans d'expérience">2 ans d'expérience</option>
+          <option value="4 ans d'expérience">4 ans d'expérience</option>
+          <option value="6 ans d'expérience">6 ans d'expérience</option>
+          <option value="8 ans d'expérience">8 ans d'expérience</option>
+          <option value="10 ans et plus d'expérience">10 ans et plus d'expérience</option>
+        </select>
+      </div>
+      <div class="col form-group">
+        <label>Prix de base du service / Diagnostic en Francs CFA (FCFA) *</label>
+        <input type="number" id="art-tarif" placeholder="Ex: 10000">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Détail de la prestation incluse dans ce tarif *</label>
+      <input type="text" id="art-detail-tarif" placeholder="Ex: Déplacement + diagnostic complet sur place">
+    </div>
+
+    <div class="form-group">
+      <label>Disponibilité immédiate *</label>
+      <select id="art-dispo">
+        <option value="Disponible maintenant">Disponible maintenant</option>
+        <option value="Intervention rapide 24h/24">Intervention rapide 24h/24</option>
+        <option value="Sur rendez-vous">Sur rendez-vous</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-success" onclick="enregistrerArtisan()">✅ Enregistrer et Valider mon profil Artisan</button>
+      <button class="btn btn-outline" onclick="retourServices()">← Retour à la page de commande</button>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 5 : CONTACTS WHATSAPP DES ARTISANS À LA FIN DE LA COMMANDE -->
+  <section id="sec-resultats" class="card hidden">
+    <span class="badge-secu" style="margin-bottom: 10px; display: inline-block;">Commande enregistrée ✓</span>
+    <h2>Contacts WhatsApp des Artisans disponibles (<span id="res-spec-titre">Service</span>)</h2>
+    <p style="font-size: 14px; color: var(--muted);">Voici les professionnels disponibles pour votre demande. Cliquez sur le bouton vert pour lancer directement la discussion WhatsApp avec les détails de votre commande :</p>
+
+    <div class="alert-warning">
+      ⚠ <strong>Conseil de sécurité :</strong> Ne versez jamais d'acompte par Airtel Money ou Moov Money avant l'arrivée physique de l'artisan sur le lieu d'intervention.
+    </div>
+
+    <!-- LISTE DES 4 CONTACTS WHATSAPP + ARTISANS INSCRITS -->
+    <div id="liste-artisans-cartes" style="display: grid; gap: 12px; margin: 16px 0;"></div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+      <button class="btn btn-success" onclick="ouvrirEspaceArtisan()">➕ Vous êtes artisan ? Ajoutez votre numéro ici (Tarifs FCFA)</button>
+      <button class="btn btn-outline" onclick="retourServices()">← Retour aux services / Nouvelle demande</button>
+    </div>
+  </section>
+
+  <!-- MODAL CONNEXION CRÉATEUR -->
+  <section id="sec-creator-login" class="card hidden" style="border: 2px solid #0f172a; background: #f8fafc;">
+    <h3>🔐 Authentification Réservée au Créateur du Site</h3>
+    <p style="font-size: 13px; color: var(--muted);">Cet espace est strictement réservé à l'administrateur créateur d'Artisans Gabon. Toute tentative non autorisée entraîne un blocage.</p>
+    <div class="form-group">
+      <label>Clé secrète du créateur *</label>
+      <input type="password" id="creator-pass-input" placeholder="Entrez votre mot de passe créateur" onkeypress="if(event.key === 'Enter') verifierMotDePasseCreateur()">
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn btn-dark" onclick="verifierMotDePasseCreateur()">Déverrouiller l'Espace Administrateur</button>
+      <button class="btn btn-outline" onclick="document.getElementById('sec-creator-login').classList.add('hidden')">Annuler</button>
+    </div>
+  </section>
+
+  <!-- ESPACE ADMINISTRATEUR & ANALYSE (CRÉATEUR UNIQUEMENT) -->
+  <section id="sec-admin" class="card hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <h2>📊 Base Sécurisée & Analyse (Créateur Uniquement)</h2>
+      <button class="btn btn-outline" onclick="fermerAdmin()">Fermer la vue</button>
+    </div>
+    <p style="font-size: 13px; color: var(--muted);">Accès vérifié par le serveur. Exportation protégée contre les injections CSV.</p>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+      <button class="btn btn-primary" onclick="exporterCSV('commandes')">📥 Télécharger Commandes Excel (CSV)</button>
+      <button class="btn btn-success" onclick="exporterCSV('artisans')">📥 Télécharger Liste Artisans Inscrits (CSV)</button>
+    </div>
+
+    <h3>Artisans enregistrés dans l'application (<span id="count-artisans">0</span>)</h3>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr><th>Artisan</th><th>Métier</th><th>WhatsApp (+241)</th><th>Secteur</th><th>Tarif FCFA</th><th>Statut</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="tbody-artisans"></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top: 20px;">Commandes clients enregistrées (<span id="count-commandes">0</span>)</h3>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Client</th><th>Contact</th><th>Secteur</th><th>Service</th><th>Détails</th></tr>
+        </thead>
+        <tbody id="tbody-commandes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CGU & CONFIDENTIALITÉ -->
+  <section id="sec-cgu" class="card hidden">
+    <h3>📜 Politique de Confidentialité & Sécurité — Artisans Gabon</h3>
+    <p style="font-size: 14px;"><strong>1. Parcours Client & Artisan :</strong> Toute personne accédant à la plateforme crée d'abord son compte client (+241) avant d'accéder aux contacts WhatsApp des artisans ou d'enregistrer son profil professionnel.</p>
+    <p style="font-size: 14px;"><strong>2. Minimisation des données :</strong> Nous collectons uniquement le nom, le numéro WhatsApp Gabon, le secteur d'intervention, le tarif indicatif en FCFA et la description de l'intervention.</p>
+    <p style="font-size: 14px;"><strong>3. Protection technique intégrée :</strong></p>
+    <ul style="font-size: 14px;">
+      <li>Les numéros des artisans ne sont affichés qu'aux clients inscrits, au moment d'une commande.</li>
+      <li>Les artisans ne sont publiés qu'après validation par l'administrateur.</li>
+      <li>L'espace administrateur est protégé par un mot de passe vérifié côté serveur, avec blocage temporaire après plusieurs échecs.</li>
+      <li>Droit à la suppression : le bouton « Supprimer définitivement mon compte » efface votre compte et vos commandes.</li>
+    </ul>
+    <button class="btn btn-primary" onclick="document.getElementById('sec-cgu').classList.add('hidden')">J'ai compris et j'accepte</button>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Artisans Gabon · Sécurité Renforcée<br><br>
+  <button class="btn btn-outline" onclick="document.getElementById('sec-cgu').classList.remove('hidden')">📜 Confidentialité & CGU</button>
+  <button class="btn btn-outline" onclick="demanderAccesCreateur()">🔒 Espace Administrateur</button>
+</footer>
+
+<script>
+  // --- OUTILS ---
+  // Appel au serveur (Cloudflare Functions + base D1)
+  async function api(url, options) {
+    const r = await fetch(url, Object.assign({
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" }
+    }, options || {}));
+    let data = null;
+    try { data = await r.json(); } catch (e) { /* réponse sans JSON */ }
+    if (!r.ok) throw new Error((data && data.error) || ("Erreur serveur (" + r.status + ")"));
+    return data;
+  }
+
+  function valeur(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function lireSession() {
+    try { return JSON.parse(localStorage.getItem("session_user")); } catch (e) { return null; }
+  }
+
+  // --- ESPACE ADMINISTRATEUR (le mot de passe est vérifié par le SERVEUR) ---
+  async function estAdminConnecte() {
+    try { await api("/api/admin-data"); return true; } catch (e) { return false; }
+  }
+
+  async function demanderAccesCreateur() {
+    if (await estAdminConnecte()) {
+      activerModeCreateur();
+      ouvrirAdminDirect();
+      return;
+    }
+    const bloc = document.getElementById("sec-creator-login");
+    bloc.classList.remove("hidden");
+    bloc.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("creator-pass-input").focus();
+  }
+
+  async function verifierMotDePasseCreateur() {
+    const champ = document.getElementById("creator-pass-input");
+    const saisi = champ.value;
+    if (!saisi) return;
+    try {
+      await api("/api/admin-login", { method: "POST", body: JSON.stringify({ motdepasse: saisi }) });
+      champ.value = "";
+      try { localStorage.setItem("admin_hint", "1"); } catch (e) {}
+      document.getElementById("sec-creator-login").classList.add("hidden");
+      activerModeCreateur();
+      ouvrirAdminDirect();
+    } catch (e) {
+      champ.value = "";
+      alert(e.message);
+    }
+  }
+
+  function activerModeCreateur() {
+    document.getElementById("creator-panel").classList.remove("hidden");
+  }
+
+  async function ouvrirAdminDirect() {
+    try {
+      const d = await api("/api/admin-data");
+      const adminSec = document.getElementById("sec-admin");
+      adminSec.classList.remove("hidden");
+      afficherAdmin(d);
+      adminSec.scrollIntoView({ behavior: "smooth" });
+    } catch (e) {
+      cacherInterfaceCreateur();
+      alert("Session administrateur expirée. Reconnectez-vous.");
+      demanderAccesCreateur();
+    }
+  }
+
+  function fermerAdmin() {
+    document.getElementById("sec-admin").classList.add("hidden");
+  }
+
+  function cacherInterfaceCreateur() {
+    try { localStorage.removeItem("admin_hint"); } catch (e) {}
+    document.getElementById("creator-panel").classList.add("hidden");
+    document.getElementById("sec-admin").classList.add("hidden");
+  }
+
+  async function verrouillerCreateur() {
+    try { await api("/api/admin-login", { method: "DELETE" }); } catch (e) {}
+    cacherInterfaceCreateur();
+    alert("Session créateur verrouillée.");
+  }
+
+  function ajouterCellule(tr, texte) {
+    const td = document.createElement("td");
+    td.textContent = texte;
+    tr.appendChild(td);
+  }
+
+  function afficherAdmin(d) {
+    document.getElementById("count-artisans").textContent = d.artisans.length;
+    const tbArt = document.getElementById("tbody-artisans");
+    tbArt.innerHTML = "";
+    d.artisans.forEach(a => {
+      const tr = document.createElement("tr");
+      ajouterCellule(tr, a.nom);
+      ajouterCellule(tr, a.spec);
+      ajouterCellule(tr, a.whatsapp);
+      ajouterCellule(tr, a.zone);
+      ajouterCellule(tr, a.tarif + " FCFA");
+      ajouterCellule(tr, a.statut === "valide" ? "Validé" : "En attente");
+
+      const tdAct = document.createElement("td");
+      if (a.statut !== "valide") {
+        const bv = document.createElement("button");
+        bv.className = "btn btn-sm btn-success";
+        bv.textContent = "✅ Valider";
+        bv.onclick = () => actionArtisan(a.id, "valider");
+        tdAct.appendChild(bv);
+        tdAct.append(" ");
+      }
+      const bs = document.createElement("button");
+      bs.className = "btn btn-sm btn-danger";
+      bs.textContent = "🗑";
+      bs.onclick = () => actionArtisan(a.id, "supprimer");
+      tdAct.appendChild(bs);
+      tr.appendChild(tdAct);
+      tbArt.appendChild(tr);
+    });
+
+    document.getElementById("count-commandes").textContent = d.commandes.length;
+    const tbCmd = document.getElementById("tbody-commandes");
+    tbCmd.innerHTML = "";
+    d.commandes.forEach(c => {
+      const tr = document.createElement("tr");
+      ajouterCellule(tr, new Date(c.created_at).toLocaleDateString("fr-FR"));
+      ajouterCellule(tr, c.client);
+      ajouterCellule(tr, c.contact);
+      ajouterCellule(tr, c.zone);
+      ajouterCellule(tr, c.service);
+      ajouterCellule(tr, c.details);
+      tbCmd.appendChild(tr);
+    });
+  }
+
+  async function actionArtisan(id, action) {
+    if (action === "supprimer" && !confirm("Supprimer définitivement cet artisan ?")) return;
+    try {
+      await api("/api/admin-data", { method: "POST", body: JSON.stringify({ action, id }) });
+      ouvrirAdminDirect();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function exporterCSV(type) {
+    try {
+      const r = await fetch("/api/admin-data?csv=" + encodeURIComponent(type), { credentials: "same-origin" });
+      if (!r.ok) throw new Error("Accès refusé ou session expirée.");
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "artisans_gabon_" + type + "_" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  // --- ASSISTANT IA INTÉGRÉ ---
+  const baseConnaissancesIA = {
+    client: "✅ Avantages Clients (Gabon) : après votre commande, accédez aux contacts WhatsApp (+241) des artisans validés de la spécialité choisie (Mécanique, Plomberie, Électricité, Frigoriste). Tarifs indicatifs clairs en FCFA, zéro intermédiaire.",
+    artisan: "🛠 Avantages Artisans (Gabon) : publiez gratuitement votre numéro WhatsApp (+241) et vos tarifs en Francs CFA (FCFA). Après validation par l'administrateur, votre profil est affiché aux clients inscrits.",
+    zones: "📍 Secteurs desservis : Libreville Centre, Louis, Oloumi, Bellevue, Awendjé, Akanda, Okala, Charbonnages, Nzeng-Ayong, PK5-PK12, Bikélé, Owendo, Ntoum et Kango.",
+    securite: "🛡 Sécurité & Paiement : les artisans sont publiés après validation par l'administrateur. Règle d'or : ne versez jamais d'acompte par Airtel Money ou Moov Money avant l'arrivée physique de l'artisan sur place.",
+    defaut: "💡 Je peux vous renseigner sur les avantages Clients, les avantages Artisans, les secteurs desservis ou la sécurité anti-arnaque. Posez-moi votre question !"
+  };
+
+  function afficherReponseIA(msg) {
+    document.getElementById("ia-reponse-zone").textContent = msg;
+  }
+
+  function repondreIA(cle) {
+    afficherReponseIA(baseConnaissancesIA[cle] || baseConnaissancesIA.defaut);
+  }
+
+  function traiterQuestionLibre() {
+    const input = document.getElementById("ia-question-input");
+    const q = input.value.toLowerCase().trim();
+    if (!q) return;
+
+    if (q.includes("artisan") || q.includes("métier") || q.includes("atelier") || q.includes("publier")) {
+      repondreIA("artisan");
+    } else if (q.includes("zone") || q.includes("libreville") || q.includes("kango") || q.includes("bellevue") || q.includes("owendo") || q.includes("akanda") || q.includes("secteur")) {
+      repondreIA("zones");
+    } else if (q.includes("client") || q.includes("panne") || q.includes("whatsapp") || q.includes("contact") || q.includes("tarif")) {
+      repondreIA("client");
+    } else if (q.includes("sécur") || q.includes("arnaque") || q.includes("acompte") || q.includes("payer") || q.includes("airtel") || q.includes("moov")) {
+      repondreIA("securite");
+    } else {
+      repondreIA("defaut");
+    }
+    input.value = "";
+  }
+
+  // --- ÉTAT ---
+  let specialiteChoisie = "Mécanique";
+  let derniereCommande = null;
+
+  // --- NAVIGATION & COMPTE CLIENT ---
+  function cacherToutesSections() {
+    ["sec-auth", "sec-services", "sec-artisan-form", "sec-resultats"].forEach(id => {
+      document.getElementById(id).classList.add("hidden");
+    });
+  }
+
+  function basculerAuth(mode) {
+    document.getElementById("bloc-inscription").classList.toggle("hidden", mode !== "inscription");
+    document.getElementById("bloc-connexion").classList.toggle("hidden", mode !== "connexion");
+  }
+
+  async function creerCompteClient() {
+    const nom = valeur("reg-nom");
+    const email = valeur("reg-email");
+    const tel = valeur("reg-tel");
+    const ville = valeur("reg-ville");
+    const cgu = document.getElementById("reg-cgu").checked;
+
+    if (!nom || !tel || !ville) return alert("Veuillez remplir votre nom, votre numéro WhatsApp (+241) et votre secteur (*).");
+    if (!cgu) return alert("Veuillez accepter la Politique de confidentialité et les CGU.");
+
+    try {
+      const data = await api("/api/inscription", {
+        method: "POST",
+        body: JSON.stringify({ type: "client", nom, email, whatsapp: tel, ville, cgu })
+      });
+      localStorage.setItem("session_user", JSON.stringify(data.client));
+      ouvrirEspaceClient();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function connecterCompteExistant() {
+    const id = valeur("login-identifiant");
+    if (!id) return alert("Veuillez entrer votre numéro WhatsApp (+241...) ou e-mail.");
+    try {
+      const data = await api("/api/compte", {
+        method: "POST",
+        body: JSON.stringify({ action: "connexion", identifiant: id })
+      });
+      localStorage.setItem("session_user", JSON.stringify(data.client));
+      ouvrirEspaceClient();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  function retourEtape1() {
+    cacherToutesSections();
+    document.getElementById("sec-auth").classList.remove("hidden");
+  }
+
+  function ouvrirEspaceClient() {
+    cacherToutesSections();
+    document.getElementById("sec-services").classList.remove("hidden");
+    const user = lireSession();
+    if (user) {
+      document.getElementById("btn-logout").classList.remove("hidden");
+      if (user.ville && !document.getElementById("cmd-adresse").value) {
+        document.getElementById("cmd-adresse").value = user.ville;
+      }
+    }
+    afficherMesCommandes();
+  }
+
+  function seDeconnecter() {
+    localStorage.removeItem("session_user");
+    document.getElementById("btn-logout").classList.add("hidden");
+    retourEtape1();
+  }
+
+  async function supprimerCompte() {
+    if (!confirm("Voulez-vous vraiment supprimer définitivement votre compte et vos données ?")) return;
+    const user = lireSession();
+    if (user) {
+      try {
+        await api("/api/compte", { method: "POST", body: JSON.stringify({ action: "supprimer", whatsapp: user.whatsapp }) });
+      } catch (e) {
+        return alert(e.message);
+      }
+    }
+    seDeconnecter();
+    alert("Vos données ont été supprimées.");
+  }
+
+  // --- COMMANDES & ARTISANS ---
+  function choisirSpecialite(el, nom) {
+    document.querySelectorAll(".spec-card").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+    specialiteChoisie = nom;
+    document.getElementById("selected-spec-label").textContent = nom;
+  }
+
+  async function enregistrerCommande() {
+    const adresse = valeur("cmd-adresse");
+    const urgence = document.getElementById("cmd-urgence").value;
+    const details = valeur("cmd-details");
+    const user = lireSession();
+
+    if (!user) return alert("Veuillez d'abord créer votre compte client ou vous connecter.");
+    if (!adresse || !details) return alert("Veuillez indiquer le secteur/adresse et la description du besoin.");
+
+    try {
+      const data = await api("/api/commande", {
+        method: "POST",
+        body: JSON.stringify({ whatsapp: user.whatsapp, service: specialiteChoisie, adresse, urgence, details })
+      });
+      derniereCommande = { zone: adresse, urgence, details };
+      afficherArtisansDisponibles(data.artisans);
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  async function afficherMesCommandes() {
+    const user = lireSession();
+    const zone = document.getElementById("liste-mes-commandes");
+    if (!user) return;
+    try {
+      const data = await api("/api/commande?whatsapp=" + encodeURIComponent(user.whatsapp));
+      zone.innerHTML = "";
+      if (data.commandes.length === 0) {
+        zone.textContent = "Aucune commande enregistrée pour le moment.";
+        return;
+      }
+      data.commandes.forEach(c => {
+        const div = document.createElement("div");
+        div.style.cssText = "padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; background: #fff;";
+        div.textContent = new Date(c.created_at).toLocaleDateString("fr-FR") + " — " + c.service + " (" + c.urgence + ") [" + c.zone + "] : " + c.details;
+        zone.appendChild(div);
+      });
+    } catch (e) {
+      zone.textContent = "Impossible de charger vos commandes pour le moment.";
+    }
+  }
+
+  function ouvrirEspaceArtisan() {
+    cacherToutesSections();
+    document.getElementById("sec-artisan-form").classList.remove("hidden");
+  }
+
+  function retourServices() {
+    ouvrirEspaceClient();
+  }
+
+  async function enregistrerArtisan() {
+    const nom = valeur("art-nom");
+    const spec = document.getElementById("art-spec").value;
+    const tel = valeur("art-tel");
+    const ville = valeur("art-ville");
+    const quartier = valeur("art-quartier");
+    const exp = document.getElementById("art-exp").value;
+    const tarif = valeur("art-tarif");
+    const detailTarif = valeur("art-detail-tarif");
+    const dispo = document.getElementById("art-dispo").value;
+
+    if (!nom || !tel || !ville || !tarif) return alert("Veuillez remplir tous les champs obligatoires (*).");
+
+    try {
+      const data = await api("/api/inscription", {
+        method: "POST",
+        body: JSON.stringify({ type: "artisan", nom, spec, whatsapp: tel, ville, quartier, exp, tarif, detailTarif, dispo })
+      });
+      alert(data.message);
+      retourServices();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  function afficherArtisansDisponibles(artisans) {
+    cacherToutesSections();
+    document.getElementById("sec-resultats").classList.remove("hidden");
+    document.getElementById("res-spec-titre").textContent = specialiteChoisie;
+
+    const conteneur = document.getElementById("liste-artisans-cartes");
+    conteneur.innerHTML = "";
+
+    if (!artisans || artisans.length === 0) {
+      const vide = document.createElement("div");
+      vide.style.cssText = "padding: 14px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; font-size: 14px;";
+      vide.textContent = "Aucun artisan validé n'est disponible pour cette spécialité pour le moment. Votre demande est enregistrée.";
+      conteneur.appendChild(vide);
+      return;
+    }
+
+    artisans.forEach((a, index) => {
+      const card = document.createElement("div");
+      card.style.cssText = "border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; background: #f8fafc;";
+
+      const entete = document.createElement("div");
+      entete.style.cssText = "display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;";
+
+      const titre = document.createElement("strong");
+      titre.style.fontSize = "15px";
+      titre.textContent = (index + 1) + ". " + a.nom + " — " + a.spec + (a.exp ? " (" + a.exp + ")" : "");
+
+      const badge = document.createElement("span");
+      badge.className = "badge-secu";
+      badge.textContent = "Artisan validé";
+
+      entete.append(titre, badge);
+
+      const infos = document.createElement("p");
+      infos.style.cssText = "margin: 8px 0; font-size: 13px; color: #1e293b;";
+      infos.textContent = "📍 Secteur : " + a.zone + " | 💰 Tarif base : " + a.tarif + " FCFA" + (a.detailTarif ? " (" + a.detailTarif + ")" : "") + (a.dispo ? " | 🕒 " + a.dispo : "");
+
+      // Message WhatsApp pré-rempli avec la commande du client
+      const msgPreRempli = derniereCommande
+        ? "Bonjour " + a.nom + ", je viens de la plateforme Artisans Gabon. J'ai besoin d'une intervention en " + specialiteChoisie + " à " + derniereCommande.zone + " (" + derniereCommande.urgence + ") : " + derniereCommande.details
+        : "Bonjour " + a.nom + ", je vous contacte via Artisans Gabon pour un service en " + specialiteChoisie + ".";
+
+      const numeroPropre = a.whatsapp.replace(/[^0-9]/g, "");
+      const lienWA = document.createElement("a");
+      lienWA.href = "https://wa.me/" + numeroPropre + "?text=" + encodeURIComponent(msgPreRempli);
+      lienWA.target = "_blank";
+      lienWA.rel = "noopener noreferrer";
+      lienWA.className = "btn btn-success";
+      lienWA.textContent = "💬 Contacter sur WhatsApp : " + a.whatsapp;
+
+      card.append(entete, infos, lienWA);
+      conteneur.appendChild(card);
+    });
+  }
+
+  // --- INITIALISATION ---
+  window.onload = () => {
+    // Nettoyage des anciennes données de test stockées dans le navigateur
+    ["db_clients", "db_artisans", "db_commandes"].forEach(cle => {
+      try { localStorage.removeItem(cle); } catch (e) {}
+    });
+    let indice = null;
+    try { indice = localStorage.getItem("admin_hint"); } catch (e) {}
+    if (indice) {
+      estAdminConnecte().then(ok => { if (ok) activerModeCreateur(); else cacherInterfaceCreateur(); });
+    }
+    if (lireSession()) {
+      ouvrirEspaceClient();
+    }
+  };
+</script>
+</body>
+</html>
